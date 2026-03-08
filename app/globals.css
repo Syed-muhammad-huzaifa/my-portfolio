@@ -1,26 +1,407 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ============================================================
+   DESIGN TOKENS — Cinematic GTA-Style Portfolio
+   ============================================================ */
+
+@theme {
+  /* --- Color System --- */
+  --color-black:        #0A0A0A;
+  --color-white:        #F5F5F5;
+  --color-orange:       #FF7A00;
+  --color-orange-dim:   #CC6200;
+  --color-orange-glow:  rgba(255, 122, 0, 0.15);
+
+  --color-surface:      #151515;
+  --color-surface-2:    #1C1C1C;
+  --color-border:       #222222;
+  --color-muted:        #B8B8B8;
+  --color-muted-dim:    #666666;
+
+  /* --- Typography --- */
+  --font-display:  var(--font-bebas);
+  --font-sans:     var(--font-sans);
+  --font-mono:     var(--font-mono);
+
+  /* --- Font Sizes (fluid scale) --- */
+  --text-hero:    clamp(5rem, 14vw, 12rem);
+  --text-display: clamp(3rem, 7vw, 6rem);
+  --text-heading: clamp(1.75rem, 3.5vw, 2.5rem);
+  --text-title:   clamp(1.25rem, 2vw, 1.75rem);
+  --text-body:    1rem;
+  --text-sm:      0.875rem;
+  --text-xs:      0.75rem;
+
+  /* --- Spacing --- */
+  --spacing-section: clamp(5rem, 10vw, 10rem);
+  --spacing-section-unified: clamp(3.5rem, 6.5vw, 5.75rem);
+  --spacing-gap:     clamp(1.5rem, 3vw, 3rem);
+
+  /* --- Container --- */
+  --container-max:    1280px;
+  --container-pad:    clamp(1.25rem, 5vw, 5rem);
+
+  /* --- Border Radius --- */
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   16px;
+
+  /* --- Transitions --- */
+  --ease-cinematic: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-out-expo:  cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast:  200ms;
+  --duration-base:  400ms;
+  --duration-slow:  800ms;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ============================================================
+   BASE STYLES — Dark Cinematic Foundation
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: #0A0A0A;
+  color: #F5F5F5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: auto; /* Lenis handles smooth scrolling */
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #0A0A0A;
+  color: #F5F5F5;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+.site-bg {
+  position: relative;
+}
+
+.site-bg-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 68% 52% at 12% 6%, rgba(255, 122, 0, 0.11) 0%, transparent 62%),
+    radial-gradient(ellipse 52% 42% at 92% 88%, rgba(255, 122, 0, 0.09) 0%, transparent 62%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.026) 0%, rgba(255, 255, 255, 0.008) 100%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.038) 0px,
+      rgba(255, 255, 255, 0.038) 1px,
+      transparent 1px,
+      transparent 48px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 122, 0, 0.05) 0px,
+      rgba(255, 122, 0, 0.05) 1px,
+      transparent 1px,
+      transparent 72px
+    );
+  opacity: 0.9;
+  mix-blend-mode: screen;
+}
+
+.site-scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent 0px,
+    transparent 3px,
+    rgba(0, 0, 0, 0.26) 3px,
+    rgba(0, 0, 0, 0.26) 4px
+  );
+  opacity: 0.34;
+}
+
+.site-content {
+  position: relative;
+  z-index: 5;
+}
+
+/* Lenis smooth scroll requirement */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ============================================================
+   TYPOGRAPHY BASE
+   ============================================================ */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-bebas), var(--font-geist-sans), sans-serif;
+  font-weight: 400; /* Bebas Neue is naturally bold */
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: #F5F5F5;
+}
+
+p, span, li, a {
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ============================================================
+   UTILITY CLASSES
+   ============================================================ */
+
+/* Container */
+.container-main {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+/* Orange accent text */
+.text-accent {
+  color: #FF7A00;
+}
+
+/* Section spacing */
+.section-pad {
+  padding-block: var(--spacing-section);
+}
+
+.section-pad-unified {
+  padding-block: var(--spacing-section-unified);
+}
+
+/* Cinematic horizontal rule */
+.rule {
+  border: none;
+  border-top: 1px solid #222222;
+  width: 100%;
+}
+
+/* Orange border accent line */
+.rule-accent {
+  border: none;
+  border-top: 1px solid #FF7A00;
+  width: 3rem;
+}
+
+/* Shared CTA system */
+.cta-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  border: 1px solid rgba(255, 122, 0, 0.38);
+  background: rgba(255, 122, 0, 0.06);
+  color: rgba(255, 122, 0, 0.86);
+  padding: 12px 22px;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  line-height: 1;
+  text-transform: uppercase;
+  overflow: hidden;
+  transition: border-color 220ms var(--ease-cinematic), box-shadow 280ms var(--ease-cinematic), color 220ms var(--ease-cinematic), background-color 220ms var(--ease-cinematic), transform 220ms var(--ease-cinematic);
+}
+
+.cta-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #ff7a00 0%, #ff9e45 70%, #ff7a00 100%);
+  transform: translateY(110%);
+  transform-origin: bottom;
+  transition: transform 280ms var(--ease-out-expo);
+  z-index: 0;
+}
+
+.cta-btn .cta-label,
+.cta-btn .cta-arrow {
+  position: relative;
+  z-index: 1;
+  transition: color 220ms var(--ease-cinematic), transform 220ms var(--ease-cinematic);
+}
+
+.cta-btn:hover {
+  border-color: rgba(255, 122, 0, 0.8);
+  box-shadow: 0 0 0 1px rgba(255, 122, 0, 0.28), 0 14px 26px rgba(255, 122, 0, 0.18);
+}
+
+.cta-btn:hover::before {
+  transform: translateY(0);
+}
+
+.cta-btn:hover .cta-label,
+.cta-btn:hover .cta-arrow {
+  color: #0a0a0a;
+}
+
+.cta-btn:hover .cta-arrow {
+  transform: translateX(4px);
+}
+
+.cta-btn--ghost {
+  background: transparent;
+  border-color: rgba(255, 122, 0, 0.28);
+  color: rgba(255, 122, 0, 0.82);
+}
+
+.cta-btn--ghost:hover {
+  border-color: rgba(255, 122, 0, 0.62);
+}
+
+.cta-btn--sm {
+  padding: 11px 18px;
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+}
+
+/* Contact form readability */
+.ct-input::placeholder {
+  color: rgba(255, 255, 255, 0.46);
+}
+
+.ct-input:focus::placeholder {
+  color: rgba(255, 122, 0, 0.48);
+}
+
+.ct-textarea {
+  min-height: 136px;
+}
+
+/* Grain texture overlay (applied via pseudo on a wrapper) */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 128px;
+}
+
+/* Selection color */
+::selection {
+  background-color: rgba(255, 122, 0, 0.3);
+  color: #F5F5F5;
+}
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid #FF7A00;
+  outline-offset: 3px;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0A0A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF7A00;
+}
+
+/* ============================================================
+   TICKER ANIMATION
+   ============================================================ */
+
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-33.333%); }
+}
+
+.animate-ticker {
+  animation: ticker 28s linear infinite;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
+/* ============================================================
+   CUSTOM CURSOR
+   ============================================================ */
+
+* { cursor: none; }
+
+#cursor-dot {
+  position: fixed;
+  top: 0; left: 0;
+  width: 8px; height: 8px;
+  background: #FF7A00;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s ease, height 0.2s ease, background 0.2s ease;
+  will-change: transform;
+}
+
+#cursor-ring {
+  position: fixed;
+  top: 0; left: 0;
+  width: 36px; height: 36px;
+  border: 1px solid rgba(255, 122, 0, 0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition: width 0.35s ease, height 0.35s ease, border-color 0.3s ease;
+  will-change: transform;
+}
+
+body:has(a:hover) #cursor-dot,
+body:has(button:hover) #cursor-dot {
+  width: 12px;
+  height: 12px;
+  background: #FF7A00;
+}
+
+body:has(a:hover) #cursor-ring,
+body:has(button:hover) #cursor-ring {
+  width: 52px;
+  height: 52px;
+  border-color: rgba(255, 122, 0, 0.8);
 }
