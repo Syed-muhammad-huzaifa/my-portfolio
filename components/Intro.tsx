@@ -147,7 +147,7 @@ export default function Intro() {
         .to(".i-btn",        { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 2.7)
 
         /* auto exit */
-        .call(() => gsap.delayedCall(2.8, exit), [], 3.2);
+        .call(() => { gsap.delayedCall(2.8, exit); }, [], 3.2);
 
     }, overlayRef);
 
